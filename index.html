@@ -1,0 +1,2201 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OCEANIA SYSTEM - Sistema Premium de Gerenciamento de Keys</title>
+
+  <style>
+    /* =========================================================
+       RESET / BASE
+    ========================================================= */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-1: #04070d;
+      --bg-2: #07111d;
+      --bg-3: #0b1625;
+      --card: rgba(10, 18, 30, 0.82);
+      --card-strong: rgba(9, 14, 26, 0.95);
+      --line: rgba(111, 199, 255, 0.18);
+      --line-strong: rgba(111, 199, 255, 0.32);
+      --text: #f8fbff;
+      --muted: #98a9c0;
+      --neon: #18c8ff;
+      --neon-2: #48e5ff;
+      --blue: #2f7dff;
+      --cyan: #00d5ff;
+      --green: #22c55e;
+      --yellow: #f59e0b;
+      --red: #ef4444;
+      --purple: #7c3aed;
+      --shadow: 0 18px 50px rgba(0, 0, 0, 0.42);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 12px;
+      --transition: 0.22s ease;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top left, rgba(24, 200, 255, 0.12), transparent 28%),
+        radial-gradient(circle at top right, rgba(47, 125, 255, 0.10), transparent 24%),
+        linear-gradient(135deg, var(--bg-1), var(--bg-2) 45%, var(--bg-3));
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    .container {
+      width: min(1280px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .mono {
+      font-family: "Courier New", monospace;
+    }
+
+    /* =========================================================
+       DECOR
+    ========================================================= */
+    .page-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(24, 200, 255, 0.12), transparent 18%),
+        radial-gradient(circle at 85% 8%, rgba(0, 213, 255, 0.10), transparent 18%),
+        radial-gradient(circle at 50% 100%, rgba(47, 125, 255, 0.07), transparent 24%);
+      filter: blur(8px);
+    }
+
+    .grid-pattern {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.07;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px);
+      background-size: 30px 30px;
+      mask-image: radial-gradient(circle at center, black 32%, transparent 100%);
+    }
+
+    /* =========================================================
+       HEADER / HERO
+    ========================================================= */
+    .site-wrap {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero {
+      padding: 24px 0 18px;
+    }
+
+    .hero-shell {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      background:
+        linear-gradient(180deg, rgba(15, 23, 42, 0.92), rgba(5, 12, 22, 0.96)),
+        rgba(0,0,0,0.2);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+    }
+
+    .hero-shell::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      pointer-events: none;
+      background:
+        linear-gradient(120deg, rgba(24, 200, 255, 0.20), transparent 30%, transparent 70%, rgba(47, 125, 255, 0.15));
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      padding: 1px;
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding: 18px 22px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.03);
+      color: #dff7ff;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      box-shadow: inset 0 0 24px rgba(24, 200, 255, 0.05);
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--neon);
+      box-shadow: 0 0 18px var(--neon);
+    }
+
+    .hero-content {
+      display: grid;
+      grid-template-columns: 1.2fr 0.95fr;
+      gap: 24px;
+      align-items: center;
+      padding: 22px;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--neon-2);
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 5vw, 4.2rem);
+      line-height: 0.98;
+      font-weight: 900;
+      letter-spacing: -1.8px;
+      text-transform: uppercase;
+      text-shadow: 0 0 18px rgba(24, 200, 255, 0.10);
+    }
+
+    .hero-title .accent {
+      color: var(--neon-2);
+    }
+
+    .hero-subtitle {
+      max-width: 760px;
+      color: #d4e2f3;
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    .hero-impact {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      width: fit-content;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px solid rgba(24, 200, 255, 0.24);
+      background: rgba(24, 200, 255, 0.07);
+      color: #e9fbff;
+      font-weight: 700;
+      box-shadow: inset 0 0 40px rgba(24, 200, 255, 0.04);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .hero-right {
+      position: relative;
+    }
+
+    .banner-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 24px;
+      border: 1px solid var(--line-strong);
+      background: linear-gradient(180deg, rgba(8, 15, 28, 0.96), rgba(6, 12, 22, 0.98));
+      box-shadow:
+        0 24px 60px rgba(0,0,0,0.45),
+        0 0 0 1px rgba(255,255,255,0.03) inset,
+        0 0 50px rgba(24, 200, 255, 0.08);
+      padding: 16px;
+    }
+
+    .banner-card::after {
+      content: "";
+      position: absolute;
+      inset: auto -80px -80px auto;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(24, 200, 255, 0.14), transparent 70%);
+      filter: blur(4px);
+    }
+
+    .banner-image-wrap {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.06);
+      background:
+        radial-gradient(circle at top, rgba(24, 200, 255, 0.10), transparent 35%),
+        #09111d;
+    }
+
+    .banner-image-wrap img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+      border-radius: 18px;
+    }
+
+    .hero-mini-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .mini-stat {
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .mini-stat .label {
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .mini-stat .value {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #eefaff;
+    }
+
+    /* =========================================================
+       GENERAL CARDS / SECTIONS
+    ========================================================= */
+    .section {
+      margin-top: 20px;
+    }
+
+    .section-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .card {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(24, 200, 255, 0.05), transparent 28%);
+    }
+
+    .card-body {
+      position: relative;
+      padding: 22px;
+      z-index: 1;
+    }
+
+    .section-kicker {
+      color: var(--neon-2);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1.8px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: clamp(1.3rem, 2vw, 1.8rem);
+      font-weight: 900;
+      margin-bottom: 8px;
+      letter-spacing: -0.5px;
+    }
+
+    .section-text {
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 0.97rem;
+    }
+
+    .divider {
+      width: 100%;
+      height: 1px;
+      margin: 18px 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+    }
+
+    /* =========================================================
+       FORM ELEMENTS
+    ========================================================= */
+    .label {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #e9f1ff;
+      margin-bottom: 8px;
+    }
+
+    .field,
+    .textarea,
+    .select {
+      width: 100%;
+      border: 1px solid rgba(122, 152, 196, 0.24);
+      background: rgba(4, 10, 18, 0.86);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 14px 15px;
+      outline: none;
+      transition: var(--transition);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.02);
+    }
+
+    .field:focus,
+    .textarea:focus,
+    .select:focus {
+      border-color: rgba(24, 200, 255, 0.45);
+      box-shadow:
+        0 0 0 4px rgba(24, 200, 255, 0.10),
+        0 0 26px rgba(24, 200, 255, 0.08);
+    }
+
+    .textarea {
+      resize: vertical;
+      min-height: 110px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    /* =========================================================
+       BUTTONS
+    ========================================================= */
+    .btn {
+      border: none;
+      outline: none;
+      cursor: pointer;
+      border-radius: 14px;
+      padding: 13px 16px;
+      color: #fff;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 46px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.25);
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.04);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0fa8ff, #2f7dff);
+    }
+
+    .btn-cyan {
+      background: linear-gradient(135deg, #00c2ff, #00e0ff);
+      color: #04101a;
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, #0ea85c, #22c55e);
+    }
+
+    .btn-warning {
+      background: linear-gradient(135deg, #d97706, #f59e0b);
+    }
+
+    .btn-danger {
+      background: linear-gradient(135deg, #dc2626, #ef4444);
+    }
+
+    .btn-dark {
+      background: linear-gradient(135deg, #162235, #24334a);
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .btn-purple {
+      background: linear-gradient(135deg, #6d28d9, #8b5cf6);
+    }
+
+    .btn-outline {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-sm {
+      min-height: unset;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      border-radius: 12px;
+    }
+
+    /* =========================================================
+       MESSAGE
+    ========================================================= */
+    .message {
+      display: none;
+      margin-top: 14px;
+      padding: 14px 15px;
+      border-radius: 14px;
+      font-weight: 700;
+      line-height: 1.5;
+      border: 1px solid transparent;
+    }
+
+    .message.show {
+      display: block;
+    }
+
+    .message.success {
+      background: rgba(34, 197, 94, 0.14);
+      color: #d5ffe5;
+      border-color: rgba(34, 197, 94, 0.28);
+    }
+
+    .message.error {
+      background: rgba(239, 68, 68, 0.14);
+      color: #ffe0e0;
+      border-color: rgba(239, 68, 68, 0.28);
+    }
+
+    .message.warning {
+      background: rgba(245, 158, 11, 0.14);
+      color: #ffefc9;
+      border-color: rgba(245, 158, 11, 0.28);
+    }
+
+    .message.info {
+      background: rgba(24, 200, 255, 0.12);
+      color: #ddf9ff;
+      border-color: rgba(24, 200, 255, 0.24);
+    }
+
+    /* =========================================================
+       TAGS / METRICS / CARDS
+    ========================================================= */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      border: 1px solid transparent;
+      margin: 4px 8px 0 0;
+      white-space: nowrap;
+    }
+
+    .pill-active {
+      background: rgba(34, 197, 94, 0.14);
+      color: #c9ffd9;
+      border-color: rgba(34, 197, 94, 0.24);
+    }
+
+    .pill-expired {
+      background: rgba(239, 68, 68, 0.14);
+      color: #ffd2d2;
+      border-color: rgba(239, 68, 68, 0.24);
+    }
+
+    .pill-blocked {
+      background: rgba(245, 158, 11, 0.16);
+      color: #ffe5ad;
+      border-color: rgba(245, 158, 11, 0.28);
+    }
+
+    .pill-trial {
+      background: rgba(124, 58, 237, 0.16);
+      color: #e8d7ff;
+      border-color: rgba(124, 58, 237, 0.28);
+    }
+
+    .pill-plan {
+      background: rgba(24, 200, 255, 0.12);
+      color: #def8ff;
+      border-color: rgba(24, 200, 255, 0.24);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      padding: 18px;
+      border-radius: 18px;
+      background:
+        linear-gradient(180deg, rgba(14, 22, 36, 0.95), rgba(8, 14, 24, 0.95));
+      border: 1px solid var(--line);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.02);
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .stat-value {
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: #f9fcff;
+      letter-spacing: -0.8px;
+    }
+
+    .stat-sub {
+      margin-top: 6px;
+      font-size: 0.82rem;
+      color: #b6c6d8;
+    }
+
+    /* =========================================================
+       CLIENT RESULT CARD
+    ========================================================= */
+    .result-card {
+      margin-top: 16px;
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(180deg, rgba(11, 19, 31, 0.96), rgba(8, 13, 22, 0.96));
+      box-shadow:
+        inset 0 0 0 1px rgba(255,255,255,0.02),
+        0 16px 34px rgba(0,0,0,0.26);
+      overflow: hidden;
+    }
+
+    .result-top {
+      padding: 18px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      background: linear-gradient(180deg, rgba(24, 200, 255, 0.06), transparent);
+    }
+
+    .result-grid {
+      padding: 18px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .result-item {
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.025);
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .result-label {
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      font-weight: 700;
+    }
+
+    .result-value {
+      color: #eefaff;
+      font-size: 0.97rem;
+      line-height: 1.6;
+      word-break: break-word;
+      font-weight: 700;
+    }
+
+    .countdown-box {
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 18px;
+      border: 1px solid rgba(24, 200, 255, 0.16);
+      background: rgba(24, 200, 255, 0.05);
+    }
+
+    .countdown-label {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 700;
+    }
+
+    .countdown {
+      font-size: clamp(1.4rem, 4vw, 2rem);
+      font-weight: 900;
+      color: #e9fdff;
+      letter-spacing: -1px;
+      text-shadow: 0 0 18px rgba(24, 200, 255, 0.12);
+    }
+
+    .link-box {
+      margin-top: 14px;
+      background: rgba(5, 10, 18, 0.86);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 16px;
+      padding: 14px;
+      color: #c7f6ff;
+      word-break: break-all;
+      font-family: "Courier New", monospace;
+      font-size: 0.92rem;
+      line-height: 1.7;
+    }
+
+    /* =========================================================
+       INFO BLOCKS
+    ========================================================= */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .info-box {
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .info-box h3 {
+      font-size: 1rem;
+      margin-bottom: 8px;
+    }
+
+    .info-box p,
+    .info-box li {
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 0.94rem;
+    }
+
+    .info-box ul {
+      padding-left: 18px;
+    }
+
+    /* =========================================================
+       STAFF PANEL
+    ========================================================= */
+    .staff-panel {
+      margin-top: 20px;
+    }
+
+    .staff-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .staff-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .filters-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1.2fr 1fr 1fr 1fr 1fr auto;
+      gap: 10px;
+      margin: 18px 0 20px;
+      align-items: end;
+    }
+
+    .keys-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .key-card {
+      border-radius: 22px;
+      border: 1px solid rgba(24, 200, 255, 0.12);
+      background:
+        linear-gradient(180deg, rgba(10, 17, 29, 0.97), rgba(7, 12, 21, 0.97));
+      overflow: hidden;
+      box-shadow: 0 16px 34px rgba(0,0,0,0.22);
+    }
+
+    .key-card-top {
+      padding: 18px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      background: linear-gradient(180deg, rgba(24, 200, 255, 0.05), transparent);
+    }
+
+    .key-main-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .key-code {
+      font-size: 1rem;
+      font-weight: 900;
+      color: #c5f8ff;
+      word-break: break-all;
+      line-height: 1.6;
+      font-family: "Courier New", monospace;
+    }
+
+    .key-card-body {
+      padding: 18px;
+    }
+
+    .key-info-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .key-info {
+      padding: 13px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.025);
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .key-info .k-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    .key-info .k-value {
+      color: #edfaff;
+      line-height: 1.55;
+      word-break: break-word;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .key-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .empty-state {
+      padding: 24px;
+      border-radius: 18px;
+      border: 1px dashed rgba(255,255,255,0.10);
+      color: var(--muted);
+      text-align: center;
+      background: rgba(255,255,255,0.02);
+    }
+
+    /* =========================================================
+       MODAL
+    ========================================================= */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(0, 0, 0, 0.68);
+      backdrop-filter: blur(8px);
+      z-index: 9999;
+    }
+
+    .modal-bg.show {
+      display: flex;
+    }
+
+    .modal {
+      width: min(460px, 100%);
+      border-radius: 24px;
+      border: 1px solid var(--line-strong);
+      background:
+        linear-gradient(180deg, rgba(9, 16, 29, 0.98), rgba(6, 12, 20, 0.98));
+      box-shadow: 0 28px 80px rgba(0,0,0,0.45);
+      overflow: hidden;
+    }
+
+    .modal-head {
+      padding: 20px 20px 0;
+    }
+
+    .modal-body {
+      padding: 20px;
+    }
+
+    /* =========================================================
+       FOOTER
+    ========================================================= */
+    .footer {
+      margin: 24px 0 28px;
+    }
+
+    .footer-card {
+      border-radius: 24px;
+      border: 1px solid var(--line);
+      background: rgba(7, 12, 20, 0.86);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .footer-body {
+      padding: 20px 22px;
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .footer-title {
+      font-weight: 900;
+      letter-spacing: 0.7px;
+      font-size: 1rem;
+    }
+
+    .footer-text {
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.6;
+    }
+
+    /* =========================================================
+       RESPONSIVE
+    ========================================================= */
+    @media (max-width: 1120px) {
+      .hero-content,
+      .section-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .filters-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .key-info-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .container {
+        width: min(100% - 20px, 1280px);
+      }
+
+      .hero {
+        padding-top: 14px;
+      }
+
+      .hero-shell,
+      .card,
+      .footer-card {
+        border-radius: 22px;
+      }
+
+      .topbar,
+      .hero-content,
+      .card-body,
+      .footer-body,
+      .modal-head,
+      .modal-body {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      .hero-content {
+        padding-top: 16px;
+        padding-bottom: 16px;
+      }
+
+      .hero-mini-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .form-row,
+      .filters-grid,
+      .result-grid,
+      .key-info-grid,
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .btn,
+      .btn-sm {
+        width: 100%;
+      }
+
+      .btn-row,
+      .staff-actions,
+      .key-actions,
+      .hero-actions {
+        flex-direction: column;
+      }
+
+      .key-main-line {
+        flex-direction: column;
+      }
+
+      .result-value,
+      .key-code {
+        font-size: 0.92rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-glow"></div>
+  <div class="grid-pattern"></div>
+
+  <div class="site-wrap">
+    <!-- =========================================================
+         HERO / HEADER
+    ========================================================= -->
+    <header class="hero">
+      <div class="container">
+        <div class="hero-shell">
+          <div class="topbar">
+            <div class="brand-badge">
+              <span class="brand-dot"></span>
+              <span id="brandNameTop">OCEANIA SYSTEM</span>
+            </div>
+
+            <div class="btn-row">
+              <button class="btn btn-outline" onclick="scrollToClientArea()">Área do Cliente</button>
+              <button class="btn btn-primary" onclick="openStaffLogin()">Acessar Painel Staff</button>
+            </div>
+          </div>
+
+          <div class="hero-content">
+            <div class="hero-left">
+              <div class="eyebrow">Sistema premium • Visual tecnológico • Gestão profissional</div>
+
+              <h1 class="hero-title">
+                <span id="brandNameHero">OCEANIA</span>
+                <span class="accent">SYSTEM</span>
+              </h1>
+
+              <p class="hero-subtitle" id="brandSubtitleHero">
+                Sistema premium de gerenciamento de keys com interface elegante, validação rápida,
+                painel staff completo e estrutura moderna para sua loja digital.
+              </p>
+
+              <div class="hero-impact">
+                Controle premium de keys com visual profissional e organização total.
+              </div>
+
+              <div class="hero-actions">
+                <button class="btn btn-cyan" onclick="scrollToClientArea()">Validar Key</button>
+                <button class="btn btn-dark" onclick="openStaffLogin()">Entrar no Staff</button>
+              </div>
+
+              <div class="hero-mini-stats">
+                <div class="mini-stat">
+                  <div class="label">Design</div>
+                  <div class="value">Premium</div>
+                </div>
+                <div class="mini-stat">
+                  <div class="label">Tema</div>
+                  <div class="value">Dark Neon</div>
+                </div>
+                <div class="mini-stat">
+                  <div class="label">Sistema</div>
+                  <div class="value">Responsivo</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-right">
+              <div class="banner-card">
+                <div class="banner-image-wrap">
+                  <img src="banner-oceania.png" alt="Banner Oceania System">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- =========================================================
+         CLIENT AREA + INFO
+    ========================================================= -->
+    <main class="container">
+      <section class="section section-grid" id="clientArea">
+        <!-- CLIENT -->
+        <div class="card">
+          <div class="card-body">
+            <div class="section-kicker">Acesso do cliente</div>
+            <h2 class="section-title">Área do Cliente</h2>
+            <p class="section-text">
+              Digite sua key abaixo para validar o acesso. O sistema irá verificar status,
+              validade, bloqueio, limite de usos e liberar o link protegido quando permitido.
+            </p>
+
+            <div class="divider"></div>
+
+            <div class="form-group">
+              <label class="label" for="clientKeyInput">Digite sua key</label>
+              <input
+                id="clientKeyInput"
+                class="field mono"
+                type="text"
+                placeholder="Ex.: 1M-ABCDE-ABCDE-ABCDE"
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="btn-row">
+              <button class="btn btn-primary" onclick="validateClientKey()">Validar Key</button>
+              <button class="btn btn-dark" onclick="clearClientArea()">Limpar</button>
+            </div>
+
+            <div id="clientMessage" class="message"></div>
+
+            <div id="clientResultCard" class="result-card hidden">
+              <div class="result-top">
+                <div id="clientPills"></div>
+
+                <div class="countdown-box">
+                  <div class="countdown-label">Tempo restante</div>
+                  <div class="countdown" id="clientCountdown">--</div>
+                </div>
+
+                <div class="link-box" id="clientLinkBox">Nenhum link liberado.</div>
+
+                <div class="btn-row" style="margin-top:14px;">
+                  <button class="btn btn-success" onclick="openValidatedLink()">Abrir Link</button>
+                  <button class="btn btn-dark" onclick="copyValidatedLink()">Copiar Link</button>
+                </div>
+              </div>
+
+              <div class="result-grid" id="clientResultGrid">
+                <!-- preenchido via JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- INFO -->
+        <div class="card">
+          <div class="card-body">
+            <div class="section-kicker">Informações do sistema</div>
+            <h2 class="section-title">Como funciona</h2>
+            <p class="section-text">
+              Estrutura em arquivo único HTML com CSS e JavaScript no mesmo código, usando
+              localStorage para salvar keys, sessão do staff, usos, observações, cliente e
+              configurações básicas.
+            </p>
+
+            <div class="info-grid">
+              <div class="info-box">
+                <h3>Como funciona</h3>
+                <ul>
+                  <li>O staff gera keys por plano.</li>
+                  <li>O cliente valida a key no painel.</li>
+                  <li>O sistema controla usos e validade.</li>
+                  <li>Links protegidos podem ser copiados ou abertos.</li>
+                </ul>
+              </div>
+
+              <div class="info-box">
+                <h3>Informações</h3>
+                <p>
+                  O painel mostra status, expiração, plano, último acesso, quantidade
+                  de usos, bloqueio, trial, cliente vinculado e observações.
+                </p>
+              </div>
+
+              <div class="info-box">
+                <h3>Configuração rápida</h3>
+                <p>
+                  Edite no objeto <span class="mono">CONFIG</span> o nome da loja,
+                  senha do staff, URL base, banner, versão e nomes usados no localStorage.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           STAFF PANEL
+      ========================================================= -->
+      <section class="section staff-panel hidden" id="staffPanel">
+        <div class="card">
+          <div class="card-body">
+            <div class="staff-top">
+              <div>
+                <div class="section-kicker">Área administrativa</div>
+                <h2 class="section-title">Painel Staff</h2>
+                <p class="section-text">
+                  Gerencie keys, filtros, status, clientes, observações, bloqueio, trial,
+                  limites de uso e estatísticas gerais do sistema.
+                </p>
+              </div>
+
+              <div class="staff-actions">
+                <button class="btn btn-success" onclick="generateKey('1m')">Gerar key de 1 mês</button>
+                <button class="btn btn-warning" onclick="generateKey('3m')">Gerar key de 3 meses</button>
+                <button class="btn btn-primary" onclick="generateKey('1y')">Gerar key de 1 ano</button>
+                <button class="btn btn-dark" onclick="logoutStaff()">Sair do painel</button>
+              </div>
+            </div>
+
+            <div id="staffMessage" class="message"></div>
+
+            <!-- ESTATÍSTICAS -->
+            <div class="stats-grid" id="statsGrid">
+              <!-- preenchido via JS -->
+            </div>
+
+            <!-- ÚLTIMA KEY -->
+            <div class="card" style="margin-bottom: 20px; background: var(--card-strong);">
+              <div class="card-body">
+                <div class="section-kicker">Última geração</div>
+                <h3 class="section-title" style="font-size:1.15rem;">Última key gerada</h3>
+
+                <div class="divider"></div>
+
+                <div class="key-code" id="lastGeneratedKey">Nenhuma key gerada ainda.</div>
+                <p class="section-text" id="lastGeneratedInfo" style="margin-top:8px;">—</p>
+
+                <div class="btn-row" style="margin-top:14px;">
+                  <button class="btn btn-primary" onclick="copyLastGeneratedKey()">Copiar última key</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- FILTROS -->
+            <div class="section-kicker">Busca e filtros</div>
+            <h3 class="section-title" style="font-size:1.15rem;">Filtrar keys</h3>
+
+            <div class="filters-grid">
+              <div>
+                <label class="label" for="filterKey">Pesquisar key</label>
+                <input id="filterKey" class="field" type="text" placeholder="Buscar pelo código da key">
+              </div>
+
+              <div>
+                <label class="label" for="filterClient">Pesquisar cliente</label>
+                <input id="filterClient" class="field" type="text" placeholder="Buscar pelo nome do cliente">
+              </div>
+
+              <div>
+                <label class="label" for="filterStatus">Status</label>
+                <select id="filterStatus" class="select">
+                  <option value="">Todos</option>
+                  <option value="active">Ativas</option>
+                  <option value="expired">Expiradas</option>
+                  <option value="blocked">Bloqueadas</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="label" for="filterPlan">Plano</label>
+                <select id="filterPlan" class="select">
+                  <option value="">Todos</option>
+                  <option value="1m">1 mês</option>
+                  <option value="3m">3 meses</option>
+                  <option value="1y">1 ano</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="label" for="filterTrial">Trial</label>
+                <select id="filterTrial" class="select">
+                  <option value="">Todos</option>
+                  <option value="yes">Somente trial</option>
+                  <option value="no">Sem trial</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="label" for="filterBlocked">Bloqueada</label>
+                <select id="filterBlocked" class="select">
+                  <option value="">Todos</option>
+                  <option value="yes">Bloqueadas</option>
+                  <option value="no">Desbloqueadas</option>
+                </select>
+              </div>
+
+              <div>
+                <button class="btn btn-dark btn-block" onclick="clearFilters()">Limpar filtros</button>
+              </div>
+            </div>
+
+            <!-- LISTA -->
+            <div class="section-kicker">Lista de keys</div>
+            <h3 class="section-title" style="font-size:1.15rem;">Gerenciamento completo</h3>
+
+            <div class="keys-list" id="keysList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           EXTRA INFO
+      ========================================================= -->
+      <section class="section">
+        <div class="card">
+          <div class="card-body">
+            <div class="section-kicker">Sistema institucional</div>
+            <h2 class="section-title">OCEANIA SYSTEM</h2>
+            <p class="section-text">
+              Plataforma visual premium com aparência forte, moderna e profissional,
+              desenvolvida para gerenciamento de keys com experiência elegante no desktop
+              e no celular. Layout dark neon, organizado, impactante e com cara de painel real.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           FOOTER
+      ========================================================= -->
+      <footer class="footer">
+        <div class="footer-card">
+          <div class="footer-body">
+            <div>
+              <div class="footer-title" id="footerBrand">OCEANIA SYSTEM</div>
+              <div class="footer-text" id="footerSubtitle">Sistema premium de gerenciamento de keys</div>
+            </div>
+            <div class="footer-text">
+              <span id="footerVersion">Versão 1.0.0</span> • Visual premium • Painel profissional
+            </div>
+          </div>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       MODAL STAFF LOGIN
+  ========================================================= -->
+  <div class="modal-bg" id="staffLoginModal">
+    <div class="modal">
+      <div class="modal-head">
+        <div class="section-kicker">Acesso restrito</div>
+        <h3 class="section-title" style="font-size:1.2rem;">Entrar no Painel Staff</h3>
+        <p class="section-text">Digite a senha configurada no sistema para continuar.</p>
+      </div>
+
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="label" for="staffPasswordInput">Senha do painel</label>
+          <input id="staffPasswordInput" class="field" type="password" placeholder="Digite a senha">
+        </div>
+
+        <div id="staffLoginMessage" class="message"></div>
+
+        <div class="btn-row" style="margin-top: 14px;">
+          <button class="btn btn-primary" onclick="checkStaffPassword()">Entrar</button>
+          <button class="btn btn-dark" onclick="closeStaffLogin()">Fechar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================
+       CONFIG
+    ========================================================= */
+    const CONFIG = {
+      storeName: "OCEANIA SYSTEM",
+      subtitle: "Sistema premium de gerenciamento de keys",
+      bannerImage: " https://cdn.discordapp.com/attachments/1487258146727788593/1487586903896101095/1774659907505.jpg?ex=69c9aec3&is=69c85d43&hm=93977fe51846710aae2051317a77a6a2aa5ada26a5abd193803ea7ccf3df5ec1&",
+      version: "1.0.0",
+      baseUrl: "https://net20.cc/verify",
+      staffPassword: "oceaniaj7",
+      storageKeysName: "oceania_system_keys_v1",
+      storageStaffSessionName: "oceania_system_staff_session_v1",
+      storageSettingsName: "oceania_system_settings_v1",
+      defaultUsageLimit: 999
+    };
+
+    /* =========================================================
+       STATE
+    ========================================================= */
+    let currentValidatedLink = "";
+    let currentValidatedKey = null;
+    let currentClientTimer = null;
+    let lastGeneratedKeyCache = "";
+
+    /* =========================================================
+       INIT
+    ========================================================= */
+    document.addEventListener("DOMContentLoaded", () => {
+      applyBrandTexts();
+      bindFilterListeners();
+      restoreStaffPanel();
+      initializeStorage();
+      renderStats();
+      renderKeys();
+    });
+
+    function applyBrandTexts() {
+      document.title = `${CONFIG.storeName} - ${CONFIG.subtitle}`;
+      document.getElementById("brandNameTop").textContent = CONFIG.storeName;
+      document.getElementById("brandNameHero").textContent = CONFIG.storeName.split(" ")[0] || CONFIG.storeName;
+      document.getElementById("brandSubtitleHero").textContent = CONFIG.subtitle;
+      document.getElementById("footerBrand").textContent = CONFIG.storeName;
+      document.getElementById("footerSubtitle").textContent = CONFIG.subtitle;
+      document.getElementById("footerVersion").textContent = `Versão ${CONFIG.version}`;
+    }
+
+    function initializeStorage() {
+      const existing = localStorage.getItem(CONFIG.storageKeysName);
+      if (!existing) saveKeys([]);
+    }
+
+    function bindFilterListeners() {
+      const ids = ["filterKey", "filterClient", "filterStatus", "filterPlan", "filterTrial", "filterBlocked"];
+      ids.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener("input", renderKeys);
+        el.addEventListener("change", renderKeys);
+      });
+
+      const clientInput = document.getElementById("clientKeyInput");
+      clientInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") validateClientKey();
+      });
+
+      const staffPassInput = document.getElementById("staffPasswordInput");
+      staffPassInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") checkStaffPassword();
+      });
+
+      document.getElementById("staffLoginModal").addEventListener("click", (e) => {
+        if (e.target.id === "staffLoginModal") closeStaffLogin();
+      });
+    }
+
+    /* =========================================================
+       STORAGE HELPERS
+    ========================================================= */
+    function loadKeys() {
+      try {
+        return JSON.parse(localStorage.getItem(CONFIG.storageKeysName)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveKeys(keys) {
+      localStorage.setItem(CONFIG.storageKeysName, JSON.stringify(keys));
+    }
+
+    function setStaffSession(value) {
+      localStorage.setItem(CONFIG.storageStaffSessionName, value ? "1" : "0");
+    }
+
+    function getStaffSession() {
+      return localStorage.getItem(CONFIG.storageStaffSessionName) === "1";
+    }
+
+    /* =========================================================
+       UTIL
+    ========================================================= */
+    function now() {
+      return Date.now();
+    }
+
+    function formatDate(timestamp) {
+      if (!timestamp) return "—";
+      return new Date(timestamp).toLocaleString("pt-BR");
+    }
+
+    function getDurationLabel(plan) {
+      if (plan === "1m") return "1 mês";
+      if (plan === "3m") return "3 meses";
+      if (plan === "1y") return "1 ano";
+      return "Desconhecido";
+    }
+
+    function getDurationMs(plan) {
+      if (plan === "1m") return 30 * 24 * 60 * 60 * 1000;
+      if (plan === "3m") return 90 * 24 * 60 * 60 * 1000;
+      if (plan === "1y") return 365 * 24 * 60 * 60 * 1000;
+      return 0;
+    }
+
+    function generateRandomPart(size = 5) {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let out = "";
+      for (let i = 0; i < size; i++) {
+        out += chars[Math.floor(Math.random() * chars.length)];
+      }
+      return out;
+    }
+
+    function createKeyCode(plan) {
+      return `${plan.toUpperCase()}-${generateRandomPart()}-${generateRandomPart()}-${generateRandomPart()}`;
+    }
+
+    function buildProtectedLink(keyCode) {
+      const sep = CONFIG.baseUrl.includes("?") ? "&" : "?";
+      return `${CONFIG.baseUrl}${sep}key=${encodeURIComponent(keyCode)}`;
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function jsStringEscape(value) {
+      return String(value)
+        .replaceAll("\\", "\\\\")
+        .replaceAll("'", "\\'")
+        .replaceAll('"', '\\"')
+        .replaceAll("\n", "\\n");
+    }
+
+    function getRemainingMs(expiresAt) {
+      return expiresAt - now();
+    }
+
+    function formatRemainingTime(ms) {
+      if (ms <= 0) return "Expirado";
+      const days = Math.floor(ms / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((ms / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((ms / (1000 * 60)) % 60);
+      const seconds = Math.floor((ms / 1000) % 60);
+      return `${days}d ${hours}h ${minutes}m ${seconds}s`;
+    }
+
+    function copyText(text, target = "staff") {
+      navigator.clipboard.writeText(text)
+        .then(() => {
+          showMessage(target === "client" ? "clientMessage" : "staffMessage", "Copiado com sucesso.", "success");
+        })
+        .catch(() => {
+          showMessage(target === "client" ? "clientMessage" : "staffMessage", "Não foi possível copiar.", "error");
+        });
+    }
+
+    function showMessage(id, text, type = "info") {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.className = `message show ${type}`;
+      el.textContent = text;
+    }
+
+    function hideMessage(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.className = "message";
+      el.textContent = "";
+    }
+
+    function scrollToClientArea() {
+      document.getElementById("clientArea").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    /* =========================================================
+       KEY RULES
+    ========================================================= */
+    function getComputedStatus(keyData) {
+      if (!keyData) return "invalid";
+      if (keyData.isBlocked) return "blocked";
+      if (now() > keyData.expiresAt) return "expired";
+      return "active";
+    }
+
+    function canUseKey(keyData) {
+      if (!keyData) return { ok: false, reason: "invalid" };
+      if (keyData.isBlocked) return { ok: false, reason: "blocked" };
+      if (now() > keyData.expiresAt) return { ok: false, reason: "expired" };
+      if ((keyData.uses || 0) >= (keyData.usageLimit || CONFIG.defaultUsageLimit)) {
+        return { ok: false, reason: "limit" };
+      }
+      return { ok: true, reason: "active" };
+    }
+
+    function buildPills(keyData) {
+      const status = getComputedStatus(keyData);
+      let html = "";
+
+      if (status === "active") html += `<span class="pill pill-active">Ativa</span>`;
+      if (status === "expired") html += `<span class="pill pill-expired">Expirada</span>`;
+      if (status === "blocked") html += `<span class="pill pill-blocked">Bloqueada</span>`;
+
+      html += `<span class="pill pill-plan">${escapeHtml(getDurationLabel(keyData.plan))}</span>`;
+
+      if (keyData.isTrial) {
+        html += `<span class="pill pill-trial">Trial</span>`;
+      }
+
+      return html;
+    }
+
+    /* =========================================================
+       CLIENT VALIDATION
+    ========================================================= */
+    function validateClientKey() {
+      hideMessage("clientMessage");
+      stopClientCountdown();
+
+      const keyInput = document.getElementById("clientKeyInput");
+      const rawValue = keyInput.value.trim();
+
+      document.getElementById("clientResultCard").classList.add("hidden");
+      document.getElementById("clientResultGrid").innerHTML = "";
+      document.getElementById("clientLinkBox").textContent = "Nenhum link liberado.";
+      document.getElementById("clientPills").innerHTML = "";
+      document.getElementById("clientCountdown").textContent = "--";
+
+      if (!rawValue) {
+        showMessage("clientMessage", "Digite uma key para validar.", "error");
+        return;
+      }
+
+      const keys = loadKeys();
+      const foundIndex = keys.findIndex(item => item.key === rawValue);
+
+      if (foundIndex === -1) {
+        showMessage("clientMessage", "Key inválida.", "error");
+        return;
+      }
+
+      const keyData = keys[foundIndex];
+      const usageCheck = canUseKey(keyData);
+
+      if (!usageCheck.ok) {
+        if (usageCheck.reason === "blocked") {
+          showMessage("clientMessage", "Esta key está bloqueada.", "warning");
+        } else if (usageCheck.reason === "expired") {
+          showMessage("clientMessage", "Esta key expirou.", "error");
+        } else if (usageCheck.reason === "limit") {
+          showMessage("clientMessage", "Limite de usos atingido para esta key.", "warning");
+        } else {
+          showMessage("clientMessage", "Key inválida.", "error");
+        }
+
+        renderClientResult(keyData, false);
+        return;
+      }
+
+      keyData.uses = (keyData.uses || 0) + 1;
+      keyData.lastAccess = now();
+      keys[foundIndex] = keyData;
+      saveKeys(keys);
+
+      currentValidatedLink = keyData.protectedLink;
+      currentValidatedKey = keyData;
+
+      showMessage("clientMessage", "Key válida. Acesso liberado com sucesso.", "success");
+      renderClientResult(keyData, true);
+      renderStats();
+      renderKeys();
+    }
+
+    function renderClientResult(keyData, canOpen) {
+      document.getElementById("clientResultCard").classList.remove("hidden");
+      document.getElementById("clientPills").innerHTML = buildPills(keyData);
+      document.getElementById("clientLinkBox").textContent = keyData.protectedLink || "Nenhum link disponível.";
+
+      const status = getComputedStatus(keyData);
+      const remaining = getRemainingMs(keyData.expiresAt);
+
+      const resultItems = [
+        { label: "Código da key", value: keyData.key },
+        { label: "Plano", value: getDurationLabel(keyData.plan) },
+        { label: "Status", value: status === "active" ? "Ativa" : status === "expired" ? "Expirada" : "Bloqueada" },
+        { label: "Data de criação", value: formatDate(keyData.createdAt) },
+        { label: "Data de expiração", value: formatDate(keyData.expiresAt) },
+        { label: "Tempo restante", value: formatRemainingTime(remaining) },
+        { label: "Quantidade de usos", value: String(keyData.uses || 0) },
+        { label: "Limite de usos", value: String(keyData.usageLimit || CONFIG.defaultUsageLimit) },
+        { label: "Último acesso", value: keyData.lastAccess ? formatDate(keyData.lastAccess) : "Nunca acessada" },
+        { label: "Cliente", value: keyData.clientName || "Não informado" },
+        { label: "Observações", value: keyData.notes || "Sem observações" },
+        { label: "Trial", value: keyData.isTrial ? "Sim" : "Não" }
+      ];
+
+      document.getElementById("clientResultGrid").innerHTML = resultItems.map(item => `
+        <div class="result-item">
+          <div class="result-label">${escapeHtml(item.label)}</div>
+          <div class="result-value">${escapeHtml(item.value)}</div>
+        </div>
+      `).join("");
+
+      if (status === "active" && canOpen) {
+        startClientCountdown(keyData.expiresAt);
+      } else {
+        stopClientCountdown();
+        document.getElementById("clientCountdown").textContent = formatRemainingTime(remaining);
+      }
+
+      currentValidatedLink = canOpen ? keyData.protectedLink : "";
+      currentValidatedKey = keyData;
+    }
+
+    function startClientCountdown(expiresAt) {
+      stopClientCountdown();
+
+      function tick() {
+        const remaining = getRemainingMs(expiresAt);
+
+        if (remaining <= 0) {
+          stopClientCountdown();
+          document.getElementById("clientCountdown").textContent = "Expirado";
+          showMessage("clientMessage", "A key expirou.", "error");
+
+          const keys = loadKeys();
+          const current = currentValidatedKey ? keys.find(item => item.key === currentValidatedKey.key) : null;
+          if (current) renderClientResult(current, false);
+          return;
+        }
+
+        document.getElementById("clientCountdown").textContent = formatRemainingTime(remaining);
+      }
+
+      tick();
+      currentClientTimer = setInterval(tick, 1000);
+    }
+
+    function stopClientCountdown() {
+      if (currentClientTimer) {
+        clearInterval(currentClientTimer);
+        currentClientTimer = null;
+      }
+    }
+
+    function openValidatedLink() {
+      if (!currentValidatedLink) {
+        showMessage("clientMessage", "Nenhum link disponível para abrir.", "warning");
+        return;
+      }
+      window.open(currentValidatedLink, "_blank");
+    }
+
+    function copyValidatedLink() {
+      if (!currentValidatedLink) {
+        showMessage("clientMessage", "Nenhum link disponível para copiar.", "warning");
+        return;
+      }
+      copyText(currentValidatedLink, "client");
+    }
+
+    function clearClientArea() {
+      document.getElementById("clientKeyInput").value = "";
+      document.getElementById("clientResultCard").classList.add("hidden");
+      document.getElementById("clientResultGrid").innerHTML = "";
+      document.getElementById("clientPills").innerHTML = "";
+      document.getElementById("clientLinkBox").textContent = "Nenhum link liberado.";
+      document.getElementById("clientCountdown").textContent = "--";
+      hideMessage("clientMessage");
+      stopClientCountdown();
+      currentValidatedLink = "";
+      currentValidatedKey = null;
+    }
+
+    /* =========================================================
+       STAFF ACCESS
+    ========================================================= */
+    function openStaffLogin() {
+      document.getElementById("staffLoginModal").classList.add("show");
+      document.getElementById("staffPasswordInput").value = "";
+      hideMessage("staffLoginMessage");
+      setTimeout(() => document.getElementById("staffPasswordInput").focus(), 120);
+    }
+
+    function closeStaffLogin() {
+      document.getElementById("staffLoginModal").classList.remove("show");
+    }
+
+    function checkStaffPassword() {
+      const value = document.getElementById("staffPasswordInput").value;
+
+      if (value === CONFIG.staffPassword) {
+        setStaffSession(true);
+        closeStaffLogin();
+        document.getElementById("staffPanel").classList.remove("hidden");
+        showMessage("staffMessage", "Acesso staff liberado com sucesso.", "success");
+        renderStats();
+        renderKeys();
+        document.getElementById("staffPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+      } else {
+        showMessage("staffLoginMessage", "Senha incorreta.", "error");
+      }
+    }
+
+    function logoutStaff() {
+      setStaffSession(false);
+      document.getElementById("staffPanel").classList.add("hidden");
+      hideMessage("staffMessage");
+    }
+
+    function restoreStaffPanel() {
+      if (getStaffSession()) {
+        document.getElementById("staffPanel").classList.remove("hidden");
+      }
+    }
+
+    /* =========================================================
+       GENERATE / MANAGE KEYS
+    ========================================================= */
+    function generateKey(plan) {
+      if (!getStaffSession()) {
+        showMessage("staffMessage", "Você não está autenticado no painel staff.", "error");
+        return;
+      }
+
+      const keys = loadKeys();
+      const createdAt = now();
+      const expiresAt = createdAt + getDurationMs(plan);
+      const keyCode = createKeyCode(plan);
+
+      const item = {
+        key: keyCode,
+        status: "active",
+        plan: plan,
+        createdAt: createdAt,
+        expiresAt: expiresAt,
+        protectedLink: buildProtectedLink(keyCode),
+        uses: 0,
+        lastAccess: null,
+        clientName: "",
+        notes: "",
+        usageLimit: CONFIG.defaultUsageLimit,
+        isBlocked: false,
+        isTrial: false
+      };
+
+      keys.unshift(item);
+      saveKeys(keys);
+
+      lastGeneratedKeyCache = keyCode;
+      document.getElementById("lastGeneratedKey").textContent = keyCode;
+      document.getElementById("lastGeneratedInfo").textContent =
+        `Plano: ${getDurationLabel(plan)} • Criada em: ${formatDate(createdAt)} • Expira em: ${formatDate(expiresAt)}`;
+
+      showMessage("staffMessage", `Key ${getDurationLabel(plan)} gerada com sucesso.`, "success");
+      renderStats();
+      renderKeys();
+    }
+
+    function copyLastGeneratedKey() {
+      if (!lastGeneratedKeyCache) {
+        showMessage("staffMessage", "Nenhuma key foi gerada ainda.", "warning");
+        return;
+      }
+      copyText(lastGeneratedKeyCache, "staff");
+    }
+
+    function deleteKey(keyCode) {
+      if (!getStaffSession()) return;
+
+      const confirmed = confirm(`Deseja apagar a key?\n\n${keyCode}`);
+      if (!confirmed) return;
+
+      const keys = loadKeys().filter(item => item.key !== keyCode);
+      saveKeys(keys);
+      renderStats();
+      renderKeys();
+      showMessage("staffMessage", "Key apagada com sucesso.", "info");
+    }
+
+    function updateKeyField(keyCode, field, label) {
+      if (!getStaffSession()) return;
+
+      const keys = loadKeys();
+      const index = keys.findIndex(item => item.key === keyCode);
+      if (index === -1) return;
+
+      const current = keys[index][field] || "";
+      const value = prompt(`Editar ${label}:`, current);
+
+      if (value === null) return;
+
+      keys[index][field] = value.trim();
+      saveKeys(keys);
+      renderStats();
+      renderKeys();
+      showMessage("staffMessage", `${label} atualizado com sucesso.`, "success");
+    }
+
+    function editUsageLimit(keyCode) {
+      if (!getStaffSession()) return;
+
+      const keys = loadKeys();
+      const index = keys.findIndex(item => item.key === keyCode);
+      if (index === -1) return;
+
+      const current = keys[index].usageLimit || CONFIG.defaultUsageLimit;
+      const value = prompt("Novo limite de usos:", current);
+
+      if (value === null) return;
+
+      const parsed = Number(value);
+      if (!Number.isFinite(parsed) || parsed < 0) {
+        showMessage("staffMessage", "Informe um número válido para o limite de usos.", "error");
+        return;
+      }
+
+      keys[index].usageLimit = parsed;
+      saveKeys(keys);
+      renderStats();
+      renderKeys();
+      showMessage("staffMessage", "Limite de usos atualizado.", "success");
+    }
+
+    function toggleBlockKey(keyCode, block) {
+      if (!getStaffSession()) return;
+
+      const keys = loadKeys();
+      const index = keys.findIndex(item => item.key === keyCode);
+      if (index === -1) return;
+
+      keys[index].isBlocked = !!block;
+      saveKeys(keys);
+      renderStats();
+      renderKeys();
+      showMessage("staffMessage", block ? "Key bloqueada com sucesso." : "Key desbloqueada com sucesso.", block ? "warning" : "success");
+    }
+
+    function resetUsageCount(keyCode) {
+      if (!getStaffSession()) return;
+
+      const keys = loadKeys();
+      const index = keys.findIndex(item => item.key === keyCode);
+      if (index === -1) return;
+
+      keys[index].uses = 0;
+      saveKeys(keys);
+      renderStats();
+      renderKeys();
+      showMessage("staffMessage", "Contador de usos resetado.", "success");
+    }
+
+    function toggleTrial(keyCode, makeTrial) {
+      if (!getStaffSession()) return;
+
+      const keys = loadKeys();
+      const index = keys.findIndex(item => item.key === keyCode);
+      if (index === -1) return;
+
+      keys[index].isTrial = !!makeTrial;
+      saveKeys(keys);
+      renderStats();
+      renderKeys();
+      showMessage("staffMessage", makeTrial ? "Key marcada como trial." : "Trial removido da key.", "success");
+    }
+
+    function copyKey(keyCode) {
+      copyText(keyCode, "staff");
+    }
+
+    function copyKeyLink(link) {
+      copyText(link, "staff");
+    }
+
+    function openKeyLink(link) {
+      window.open(link, "_blank");
+    }
+
+    /* =========================================================
+       FILTERS
+    ========================================================= */
+    function clearFilters() {
+      document.getElementById("filterKey").value = "";
+      document.getElementById("filterClient").value = "";
+      document.getElementById("filterStatus").value = "";
+      document.getElementById("filterPlan").value = "";
+      document.getElementById("filterTrial").value = "";
+      document.getElementById("filterBlocked").value = "";
+      renderKeys();
+    }
+
+    function getFilteredKeys() {
+      const all = loadKeys();
+
+      const filterKey = document.getElementById("filterKey").value.trim().toLowerCase();
+      const filterClient = document.getElementById("filterClient").value.trim().toLowerCase();
+      const filterStatus = document.getElementById("filterStatus").value;
+      const filterPlan = document.getElementById("filterPlan").value;
+      const filterTrial = document.getElementById("filterTrial").value;
+      const filterBlocked = document.getElementById("filterBlocked").value;
+
+      return all.filter(item => {
+        const status = getComputedStatus(item);
+
+        const byKey = !filterKey || item.key.toLowerCase().includes(filterKey);
+        const byClient = !filterClient || (item.clientName || "").toLowerCase().includes(filterClient);
+        const byStatus = !filterStatus || status === filterStatus;
+        const byPlan = !filterPlan || item.plan === filterPlan;
+        const byTrial = !filterTrial || (filterTrial === "yes" ? !!item.isTrial : !item.isTrial);
+        const byBlocked = !filterBlocked || (filterBlocked === "yes" ? !!item.isBlocked : !item.isBlocked);
+
+        return byKey && byClient && byStatus && byPlan && byTrial && byBlocked;
+      });
+    }
+
+    /* =========================================================
+       RENDER STATS
+    ========================================================= */
+    function renderStats() {
+      const keys = loadKeys();
+
+      const totalKeys = keys.length;
+      const activeKeys = keys.filter(k => getComputedStatus(k) === "active").length;
+      const expiredKeys = keys.filter(k => getComputedStatus(k) === "expired").length;
+      const blockedKeys = keys.filter(k => k.isBlocked).length;
+      const totalUses = keys.reduce((sum, k) => sum + (k.uses || 0), 0);
+      const lastUsed = [...keys]
+        .filter(k => k.lastAccess)
+        .sort((a, b) => (b.lastAccess || 0) - (a.lastAccess || 0))[0];
+      const totalTrials = keys.filter(k => k.isTrial).length;
+      const linkedClients = keys.filter(k => (k.clientName || "").trim() !== "").length;
+
+      const items = [
+        { label: "Total de keys", value: totalKeys, sub: "Todas as keys registradas" },
+        { label: "Keys ativas", value: activeKeys, sub: "Disponíveis para uso" },
+        { label: "Keys expiradas", value: expiredKeys, sub: "Validade encerrada" },
+        { label: "Keys bloqueadas", value: blockedKeys, sub: "Acesso manual bloqueado" },
+        { label: "Total de usos", value: totalUses, sub: "Soma geral de acessos" },
+        { label: "Última key usada", value: lastUsed ? lastUsed.key : "—", sub: lastUsed ? formatDate(lastUsed.lastAccess) : "Nenhum acesso" },
+        { label: "Total de trials", value: totalTrials, sub: "Keys marcadas como trial" },
+        { label: "Clientes vinculados", value: linkedClients, sub: "Keys com nome de cliente" }
+      ];
+
+      document.getElementById("statsGrid").innerHTML = items.map(item => `
+        <div class="stat-card">
+          <div class="stat-label">${escapeHtml(item.label)}</div>
+          <div class="stat-value">${escapeHtml(String(item.value))}</div>
+          <div class="stat-sub">${escapeHtml(item.sub)}</div>
+        </div>
+      `).join("");
+    }
+
+    /* =========================================================
+       RENDER KEYS
+    ========================================================= */
+    function renderKeys() {
+      const list = document.getElementById("keysList");
+      const keys = getFilteredKeys();
+
+      if (!keys.length) {
+        list.innerHTML = `<div class="empty-state">Nenhuma key encontrada com os filtros atuais.</div>`;
+        return;
+      }
+
+      list.innerHTML = keys.map(item => {
+        const status = getComputedStatus(item);
+        const statusText = status === "active" ? "Ativa" : status === "expired" ? "Expirada" : "Bloqueada";
+        const remaining = formatRemainingTime(getRemainingMs(item.expiresAt));
+        const pills = buildPills(item);
+
+        return `
+          <div class="key-card">
+            <div class="key-card-top">
+              <div class="key-main-line">
+                <div>
+                  <div class="key-code">${escapeHtml(item.key)}</div>
+                  <div style="margin-top:10px;">${pills}</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="key-card-body">
+              <div class="key-info-grid">
+                <div class="key-info">
+                  <div class="k-label">Status</div>
+                  <div class="k-value">${escapeHtml(statusText)}</div>
+                </div>
+
+                <div class="key-info">
+                  <div class="k-label">Plano</div>
+                  <div class="k-value">${escapeHtml(getDurationLabel(item.plan))}</div>
+                </div>
+
+                <div class="key-info">
+                  <div class="k-label">Data de criação</div>
+                  <div class="k-value">${escapeHtml(formatDate(item.createdAt))}</div>
+                </div>
+
+                <div class="key-info">
+                  <div class="k-label">Data de expiração</div>
+                  <div class="k-value">${escapeHtml(formatDate(item.expiresAt))}</div>
+                </div>
+
+                <div class="key-info">
+                  <div class="k-label">Tempo restante</div>
+                  <div class="k-value">${escapeHtml(remaining)}</div>
+                </div>
+
+                <div class="key-info">
+                  <div class="k-label">Quantidade de usos</div>
+                  <div class="k-value">${escapeHtml(String(item.uses || 0))}</div>
+                </div>
+
+                <div class="key-info">
+                  <div class="k-label">Limite de usos</div>
+                  <div class="k-value">${escapeHtml(String(item.usageLimit || CONFIG.defaultUsageLimit))}</div>
+                </div>
+
+                <div class="key-info">
+                  <div class="k-label">Último acesso</div>
+                  <div class="k-value">${escapeHtml(item.lastAccess ? formatDate(item.lastAccess) : "Nunca acessada")}</div>
+                </div>
+
+                <div class="key-info">
+                  <div class="k-label">Cliente</div>
+                  <div class="k-value">${escapeHtml(item.clientName || "Não informado")}</div>
+                </div>
+
+                <div class="key-info">
+                  <div class="k-label">Observações</div>
+                  <div class="k-value">${escapeHtml(item.notes || "Sem observações")}</div>
+                </div>
+
+                <div class="key-info">
+                  <div class="k-label">Bloqueada</div>
+                  <div class="k-value">${item.isBlocked ? "Sim" : "Não"}</div>
+                </div>
+
+                <div class="key-info">
+                  <div class="k-label">Trial</div>
+                  <div class="k-value">${item.isTrial ? "Sim" : "Não"}</div>
+                </div>
+
+                <div class="key-info" style="grid-column: 1 / -1;">
+                  <div class="k-label">Link protegido</div>
+                  <div class="k-value mono">${escapeHtml(item.protectedLink)}</div>
+                </div>
+              </div>
+
+              <div class="key-actions">
+                <button class="btn btn-primary btn-sm" onclick="copyKey('${jsStringEscape(item.key)}')">Copiar key</button>
+                <button class="btn btn-dark btn-sm" onclick="copyKeyLink('${jsStringEscape(item.protectedLink)}')">Copiar link</button>
+                <button class="btn btn-success btn-sm" onclick="openKeyLink('${jsStringEscape(item.protectedLink)}')">Abrir link</button>
+                <button class="btn btn-outline btn-sm" onclick="updateKeyField('${jsStringEscape(item.key)}', 'clientName', 'cliente')">Editar cliente</button>
+                <button class="btn btn-outline btn-sm" onclick="updateKeyField('${jsStringEscape(item.key)}', 'notes', 'observações')">Editar observações</button>
+                <button class="btn btn-outline btn-sm" onclick="editUsageLimit('${jsStringEscape(item.key)}')">Editar limite</button>
+                <button class="btn btn-warning btn-sm" onclick="resetUsageCount('${jsStringEscape(item.key)}')">Resetar usos</button>
+                ${item.isBlocked
+                  ? `<button class="btn btn-success btn-sm" onclick="toggleBlockKey('${jsStringEscape(item.key)}', false)">Desbloquear</button>`
+                  : `<button class="btn btn-warning btn-sm" onclick="toggleBlockKey('${jsStringEscape(item.key)}', true)">Bloquear</button>`
+                }
+                ${item.isTrial
+                  ? `<button class="btn btn-dark btn-sm" onclick="toggleTrial('${jsStringEscape(item.key)}', false)">Remover trial</button>`
+                  : `<button class="btn btn-purple btn-sm" onclick="toggleTrial('${jsStringEscape(item.key)}', true)">Marcar trial</button>`
+                }
+                <button class="btn btn-danger btn-sm" onclick="deleteKey('${jsStringEscape(item.key)}')">Apagar key</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+  </script>
+</body>
+</html>
